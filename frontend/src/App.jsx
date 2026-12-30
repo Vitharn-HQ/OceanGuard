@@ -4,9 +4,10 @@ import { Waves, Droplets, Fish, AlertTriangle, Shield, Thermometer, Wind } from 
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, AreaChart, Area, BarChart, Bar } from 'recharts'
 import axios from 'axios'
 
-const API_URL = 'http://localhost:8017'
+const API_URL = (import.meta.env.VITE_API_URL || 'http://127.0.0.1:8017').replace(/\/$/, '')
 
 function App() {
+  const [apiError, setApiError] = useState(false)
   const [sensors, setSensors] = useState(null)
   const [alerts, setAlerts] = useState([])
   const [marineLife, setMarineLife] = useState([])
@@ -22,6 +23,7 @@ function App() {
       const response = await axios.get(`${API_URL}/sensors`)
       setSensors(response.data)
     } catch (error) {
+      setApiError(true)
       console.error('Failed to fetch sensors:', error)
     }
   }
@@ -31,6 +33,7 @@ function App() {
       const response = await axios.get(`${API_URL}/alerts`)
       setAlerts(response.data)
     } catch (error) {
+      setApiError(true)
       console.error('Failed to fetch alerts:', error)
     }
   }
@@ -40,6 +43,7 @@ function App() {
       const response = await axios.get(`${API_URL}/marine-life`)
       setMarineLife(response.data)
     } catch (error) {
+      setApiError(true)
       console.error('Failed to fetch marine life:', error)
     }
   }
@@ -55,6 +59,8 @@ function App() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#0a0a0f] via-[#0d1117] to-[#0a0a0f]">
+      <div className="demo-notice" role="status" aria-live="polite"><strong>Local demo · synthetic data.</strong> Illustrative marine sensor and species data; no live environmental sensing or emergency response.</div>
+      {apiError && <div className="demo-notice" role="alert">Local API unavailable or request failed. Start the documented backend and retry. <button type="button" onClick={() => window.location.reload()}>Retry</button></div>}
       {/* Header */}
       <motion.header
         initial={{ y: -100, opacity: 0 }}

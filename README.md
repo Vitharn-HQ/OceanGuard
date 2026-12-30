@@ -1,3 +1,5 @@
+> **Labs audit status: demonstration only.** Illustrative marine sensor and species data; no live environmental sensing or emergency response. Backend-dependent prototype: frontend requests local FastAPI endpoints; no external system integrations. See [audit and run instructions](docs/LABS_AUDIT.md) for tested capabilities and limitations. Historical feature descriptions below are design ambitions, not validated product claims.
+
 # 🌊 OceanGuard
 
 ![Python](https://img.shields.io/badge/Python-3.9+-blue.svg)

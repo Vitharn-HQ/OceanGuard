@@ -1,3 +1,5 @@
+> **Audit note:** This is a concept/prototype description; the current implementation uses synthetic/local demonstration data. Illustrative marine sensor and species data; no live environmental sensing or emergency response. See [LABS_AUDIT.md](LABS_AUDIT.md) for verified scope.
+
 # OceanGuard - Technical Abstract
 
 ## Problem Statement
